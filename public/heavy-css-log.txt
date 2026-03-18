@@ -1,0 +1,142 @@
+Línea	Tipo	Valor original	Valor modificado	Sugerencia
+49	box-shadow	  box-shadow: 0 -10px 30px rgba(0,0,0,0.2);	  box-shadow: 0 -10px 30px rgba(0,0,0,0.2);	Muy pesado, reducido a 12px
+105	backdrop-filter	  backdrop-filter: blur(5px);	  backdrop-filter: blur(5px);	Ligero, ok
+106	backdrop-filter	  -webkit-backdrop-filter: blur(5px);	  -webkit-backdrop-filter: blur(5px);	Ligero, ok
+196	backdrop-filter	    backdrop-filter: blur(12px);	    backdrop-filter: blur(12px);	Moderado, revisar si aplica en elemento grande
+197	backdrop-filter	    -webkit-backdrop-filter: blur(12px);	    -webkit-backdrop-filter: blur(12px);	Moderado, revisar si aplica en elemento grande
+199	box-shadow	    box-shadow	    box-shadow	Ligero, ok
+209	box-shadow	    box-shadow	    box-shadow	Ligero, ok
+289	box-shadow	    box-shadow: var(--header-shadow);	    box-shadow: var(--header-shadow);	Ligero, ok
+300	backdrop-filter	    backdrop-filter: blur(8px) saturate(150%);	    backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+301	backdrop-filter	    -webkit-backdrop-filter: blur(8px) saturate(150%);	    -webkit-backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+304	backdrop-filter	/* Efecto scroll - OPTIMIZADO (sin backdrop-filter) */	/* Efecto scroll - OPTIMIZADO (sin backdrop-filter) */	Ligero, ok
+307	box-shadow	    box-shadow: var(--header-shadow-scrolled);	    box-shadow: var(--header-shadow-scrolled);	Ligero, ok
+310	backdrop-filter	    /* SIN backdrop-filter durante scroll */	    /* SIN backdrop-filter durante scroll */	Ligero, ok
+318	box-shadow	    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);	    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);	Ligero, ok
+319	box-shadow	    transition: transform 0.2s ease, box-shadow 0.2s ease;	    transition: transform 0.2s ease, box-shadow 0.2s ease;	Ligero, ok
+325	box-shadow	    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);	    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);	Muy pesado, reducido a 12px
+466	box-shadow	    box-shadow: 0 1px 3px rgba(0,0,0,0.1);	    box-shadow: 0 1px 3px rgba(0,0,0,0.1);	Ligero, ok
+490	box-shadow	    transition: border-color 0.2s ease, box-shadow 0.2s ease;	    transition: border-color 0.2s ease, box-shadow 0.2s ease;	Ligero, ok
+496	box-shadow	    box-shadow: 0 0 0 2px rgba(42, 125, 225, 0.1);	    box-shadow: 0 0 0 2px rgba(42, 125, 225, 0.1);	Ligero, ok
+610	backdrop-filter	    backdrop-filter: blur(8px) saturate(150%);	    backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+611	backdrop-filter	    -webkit-backdrop-filter: blur(8px) saturate(150%);	    -webkit-backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+614	box-shadow	    box-shadow: 0 -4px 12px rgba(0 0 0 / 0.02);	    box-shadow: 0 -4px 12px rgba(0 0 0 / 0.02);	Medio-alto, considerar simplificar
+640	box-shadow	        box-shadow: 0 -4px 12px rgba(0 0 0 / 0.3);	        box-shadow: 0 -4px 12px rgba(0 0 0 / 0.3);	Medio-alto, considerar simplificar
+837	box-shadow	    box-shadow: 0 2px 4px rgba(0 0 0 / 0.2);	    box-shadow: 0 2px 4px rgba(0 0 0 / 0.2);	Ligero, ok
+999	backdrop-filter	        backdrop-filter: blur(8px) saturate(150%);	        backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+1000	backdrop-filter	        -webkit-backdrop-filter: blur(8px) saturate(150%);	        -webkit-backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+1045	box-shadow	        box-shadow: 0 2px 4px rgba(0,0,0,0.1);	        box-shadow: 0 2px 4px rgba(0,0,0,0.1);	Ligero, ok
+1168	backdrop-filter	        backdrop-filter: blur(8px) saturate(150%);	        backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+1169	backdrop-filter	        -webkit-backdrop-filter: blur(8px) saturate(150%);	        -webkit-backdrop-filter: blur(8px) saturate(150%);	Ligero, ok
+1171	box-shadow	        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);	        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);	Muy pesado, reducido a 12px
+1308	backdrop-filter	    backdrop-filter: none !important;	    backdrop-filter: none !important;	Ligero, ok
+1309	backdrop-filter	    -webkit-backdrop-filter: none !important;	    -webkit-backdrop-filter: none !important;	Ligero, ok
+1431	box-shadow	    box-shadow: 0 8px 20px rgba(26,115,232,0.3);	    box-shadow: 0 8px 20px rgba(26,115,232,0.3);	Muy pesado, reducido a 12px
+1438	backdrop-filter	    backdrop-filter: blur(10px);	    backdrop-filter: blur(10px);	Moderado, revisar si aplica en elemento grande
+1450	box-shadow	    box-shadow: 0 12px 28px rgba(26,115,232,0.4);	    box-shadow: 0 12px 28px rgba(26,115,232,0.4);	Muy pesado, reducido a 12px
+1627	box-shadow	  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.15);	  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.15);	Muy pesado, reducido a 12px
+1856	box-shadow	    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);	    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);	Muy pesado, reducido a 12px
+1924	backdrop-filter	    backdrop-filter: blur(2px);	    backdrop-filter: blur(2px);	Ligero, ok
+1946	box-shadow	    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); /* ← Sombra para separación visual */	    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); /* ← Sombra para separación visual */	Medio-alto, considerar simplificar
+2235	box-shadow	    box-shadow: none !important;	    box-shadow: none !important;	Ligero, ok
+2240	box-shadow	    box-shadow: none !important;	    box-shadow: none !important;	Ligero, ok
+2245	box-shadow	    box-shadow: none !important;	    box-shadow: none !important;	Ligero, ok
+2315	backdrop-filter	    backdrop-filter: blur(5px); /* ← EFECTO FROSTED GLASS AQUÍ */	    backdrop-filter: blur(5px); /* ← EFECTO FROSTED GLASS AQUÍ */	Ligero, ok
+2316	backdrop-filter	    -webkit-backdrop-filter: blur(5px); /* ← Soporte Safari */	    -webkit-backdrop-filter: blur(5px); /* ← Soporte Safari */	Ligero, ok
+2335	box-shadow	    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);	    box-shadow: 0 -4px 20px rgba(0,0,0,0.15);	Muy pesado, reducido a 12px
+2513	box-shadow	    box-shadow: 0 1px 3px rgba(0,0,0,0.1);	    box-shadow: 0 1px 3px rgba(0,0,0,0.1);	Ligero, ok
+2702	backdrop-filter	        backdrop-filter: blur(8px); /* ← MÁS DESENFOQUE EN DESKTOP */	        backdrop-filter: blur(8px); /* ← MÁS DESENFOQUE EN DESKTOP */	Ligero, ok
+2703	backdrop-filter	        -webkit-backdrop-filter: blur(8px);	        -webkit-backdrop-filter: blur(8px);	Ligero, ok
+2731	box-shadow	        box-shadow: 0 20px 40px rgba(0,0,0,0.25);	        box-shadow: 0 20px 40px rgba(0,0,0,0.25);	Muy pesado, reducido a 12px
+2736	backdrop-filter	@supports not (backdrop-filter: blur(5px)) {	@supports not (backdrop-filter: blur(5px)) {	Ligero, ok
+2807	box-shadow	    box-shadow 0.25s ease,	    box-shadow 0.25s ease,	Muy pesado, reducido a 12px
+2819	box-shadow	  box-shadow: 0 2px 6px rgba(10, 102, 194, 0.15);	  box-shadow: 0 2px 6px rgba(10, 102, 194, 0.15);	Ligero, ok
+2825	box-shadow	  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);	  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);	Ligero, ok
+2832	box-shadow	  box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.3);	  box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.3);	Ligero, ok
+2860	box-shadow	    box-shadow 0.25s ease,	    box-shadow 0.25s ease,	Muy pesado, reducido a 12px
+2873	box-shadow	  box-shadow: 0 2px 6px rgba(60, 64, 67, 0.2);	  box-shadow: 0 2px 6px rgba(60, 64, 67, 0.2);	Ligero, ok
+2884	box-shadow	  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.3);	  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.3);	Ligero, ok
+2926	box-shadow	    box-shadow: 	    box-shadow: 	Ligero, ok
+2984	box-shadow	    box-shadow: 	    box-shadow: 	Ligero, ok
+2994	box-shadow	    box-shadow: 	    box-shadow: 	Ligero, ok
+3024	backdrop-filter	    backdrop-filter: blur(10px);	    backdrop-filter: blur(10px);	Moderado, revisar si aplica en elemento grande
+3025	backdrop-filter	    -webkit-backdrop-filter: blur(10px);	    -webkit-backdrop-filter: blur(10px);	Moderado, revisar si aplica en elemento grande
+3027	box-shadow	    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);	    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);	Ligero, ok
+3039	box-shadow	    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);	    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);	Ligero, ok
+3220	box-shadow	    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);	    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);	Medio-alto, considerar simplificar
+3274	box-shadow	  box-shadow: 0 8px 25px rgba(0,0,0,0.06);	  box-shadow: 0 8px 25px rgba(0,0,0,0.06);	Muy pesado, reducido a 12px
+3276	box-shadow	  transition: transform 0.3s, box-shadow 0.3s;	  transition: transform 0.3s, box-shadow 0.3s;	Ligero, ok
+3282	box-shadow	  box-shadow: 0 12px 30px rgba(0,0,0,0.10);	  box-shadow: 0 12px 30px rgba(0,0,0,0.10);	Muy pesado, reducido a 12px
+3549	box-shadow	  box-shadow: 0 4px 12px rgba(0,0,0,0.15);	  box-shadow: 0 4px 12px rgba(0,0,0,0.15);	Medio-alto, considerar simplificar
+3672	box-shadow	  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);	  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);	Muy pesado, reducido a 12px
+3755	box-shadow	  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);	  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);	Muy pesado, reducido a 12px
+3768	box-shadow	  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);	  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);	Muy pesado, reducido a 12px
+3908	box-shadow	            box-shadow: var(--shadow);	            box-shadow: var(--shadow);	Ligero, ok
+4069	box-shadow	    box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.1);	    box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.1);	Ligero, ok
+4121	box-shadow	    box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.1);	    box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.1);	Ligero, ok
+4293	backdrop-filter	  backdrop-filter: blur(4px);	  backdrop-filter: blur(4px);	Ligero, ok
+4309	box-shadow	  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12);	  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.12);	Muy pesado, reducido a 12px
+4339	box-shadow	  box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;  /* sombra suave */	  box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;  /* sombra suave */	Muy pesado, reducido a 12px
+4447	box-shadow	  box-shadow: 0 0 0 4px rgba(42,125,225,0.1);	  box-shadow: 0 0 0 4px rgba(42,125,225,0.1);	Ligero, ok
+4613	box-shadow	  box-shadow: 0 4px 12px rgba(42,125,225,0.3);	  box-shadow: 0 4px 12px rgba(42,125,225,0.3);	Medio-alto, considerar simplificar
+4619	box-shadow	  box-shadow: 0 8px 18px rgba(42,125,225,0.4);	  box-shadow: 0 8px 18px rgba(42,125,225,0.4);	Medio-alto, considerar simplificar
+4635	backdrop-filter	  backdrop-filter: blur(4px);	  backdrop-filter: blur(4px);	Ligero, ok
+4646	box-shadow	  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);	  box-shadow: 0 30px 60px -15px rgba(0,0,0,0.3);	Muy pesado, reducido a 12px
+4667	box-shadow	  box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Sombra más pronunciada */	  box-shadow: 0 4px 15px rgba(0,0,0,0.2); /* Sombra más pronunciada */	Medio-alto, considerar simplificar
+4941	box-shadow	  box-shadow: 0 6px 20px rgba(0,0,0,0.3);	  box-shadow: 0 6px 20px rgba(0,0,0,0.3);	Muy pesado, reducido a 12px
+5074	backdrop-filter	  backdrop-filter: blur(4px);	  backdrop-filter: blur(4px);	Ligero, ok
+5075	backdrop-filter	  -webkit-backdrop-filter: blur(4px);	  -webkit-backdrop-filter: blur(4px);	Ligero, ok
+5081	backdrop-filter	  backdrop-filter: blur(8px);	  backdrop-filter: blur(8px);	Ligero, ok
+5082	backdrop-filter	  -webkit-backdrop-filter: blur(8px);	  -webkit-backdrop-filter: blur(8px);	Ligero, ok
+5087	backdrop-filter	  backdrop-filter: blur(0);	  backdrop-filter: blur(0);	Ligero, ok
+5088	backdrop-filter	  -webkit-backdrop-filter: blur(0);	  -webkit-backdrop-filter: blur(0);	Ligero, ok
+5181	backdrop-filter	  backdrop-filter: blur(4px);	  backdrop-filter: blur(4px);	Ligero, ok
+5182	backdrop-filter	  -webkit-backdrop-filter: blur(4px);	  -webkit-backdrop-filter: blur(4px);	Ligero, ok
+5238	backdrop-filter	  backdrop-filter: blur(2px);	  backdrop-filter: blur(2px);	Ligero, ok
+5239	backdrop-filter	  -webkit-backdrop-filter: blur(2px);	  -webkit-backdrop-filter: blur(2px);	Ligero, ok
+5251	backdrop-filter	  backdrop-filter: blur(4px);	  backdrop-filter: blur(4px);	Ligero, ok
+5252	backdrop-filter	  -webkit-backdrop-filter: blur(4px);	  -webkit-backdrop-filter: blur(4px);	Ligero, ok
+5293	box-shadow	  box-shadow: var(--profile-shadow);	  box-shadow: var(--profile-shadow);	Ligero, ok
+5444	box-shadow	  box-shadow: 0 0 0 2px rgba(64, 93, 230, 0.1);	  box-shadow: 0 0 0 2px rgba(64, 93, 230, 0.1);	Ligero, ok
+5457	backdrop-filter	  backdrop-filter: blur(2px);	  backdrop-filter: blur(2px);	Ligero, ok
+5458	backdrop-filter	  -webkit-backdrop-filter: blur(2px);	  -webkit-backdrop-filter: blur(2px);	Ligero, ok
+5560	box-shadow	  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03);	  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03);	Medio-alto, considerar simplificar
+5587	box-shadow	  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);	  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);	Medio-alto, considerar simplificar
+5602	box-shadow	  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);	  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);	Medio-alto, considerar simplificar
+5659	backdrop-filter	    backdrop-filter: blur(8px);	    backdrop-filter: blur(8px);	Ligero, ok
+5660	backdrop-filter	    -webkit-backdrop-filter: blur(8px);	    -webkit-backdrop-filter: blur(8px);	Ligero, ok
+5666	backdrop-filter	    backdrop-filter: blur(12px);	    backdrop-filter: blur(12px);	Moderado, revisar si aplica en elemento grande
+5667	backdrop-filter	    -webkit-backdrop-filter: blur(12px);	    -webkit-backdrop-filter: blur(12px);	Moderado, revisar si aplica en elemento grande
+5931	backdrop-filter	/* Safari/WebKit - backdrop-filter */	/* Safari/WebKit - backdrop-filter */	Ligero, ok
+5934	backdrop-filter	    -webkit-backdrop-filter: blur(4px);	    -webkit-backdrop-filter: blur(4px);	Ligero, ok
+5935	backdrop-filter	    backdrop-filter: blur(4px);	    backdrop-filter: blur(4px);	Ligero, ok
+5946	backdrop-filter	/* Fallback para navegadores sin backdrop-filter */	/* Fallback para navegadores sin backdrop-filter */	Ligero, ok
+5947	backdrop-filter	@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {	@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {	Ligero, ok
+6122	box-shadow	  box-shadow: none !important;	  box-shadow: none !important;	Ligero, ok
+6391	box-shadow	    box-shadow: 0 4px 8px rgba(0,0,0,0.15);	    box-shadow: 0 4px 8px rgba(0,0,0,0.15);	Ligero, ok
+6423	box-shadow	  box-shadow: 0 4px 6px rgba(0,0,0,0.2);	  box-shadow: 0 4px 6px rgba(0,0,0,0.2);	Ligero, ok
+6452	box-shadow	  box-shadow: 0 8px 20px rgba(0,0,0,0.3);	  box-shadow: 0 8px 20px rgba(0,0,0,0.3);	Muy pesado, reducido a 12px
+6667	box-shadow	  0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.3); }	  0% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.3); }	Ligero, ok
+6668	box-shadow	  12% { box-shadow: 0 0 0 8px rgba(0, 122, 255, 0); }	  10% { box-shadow: 0 0 0 8px rgba(0, 122, 255, 0); }	Medio-alto, considerar simplificar
+6669	box-shadow	  12% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); }	  10% { box-shadow: 0 0 0 0 rgba(0, 122, 255, 0); }	Medio-alto, considerar simplificar
+6709	box-shadow	  box-shadow: inset 0 0 0 1px transparent;	  box-shadow: inset 0 0 0 1px transparent;	Ligero, ok
+6715	box-shadow	  box-shadow: inset 0 0 0 1.5px var(--ios-primary);	  box-shadow: inset 0 0 0 1.5px var(--ios-primary);	Ligero, ok
+6814	box-shadow	  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.2);	  box-shadow: 0 -4px 40px rgba(0, 0, 0, 0.2);	Muy pesado, reducido a 12px
+6842	backdrop-filter	  backdrop-filter: var(--ios-blur);	  backdrop-filter: var(--ios-blur);	Ligero, ok
+6843	backdrop-filter	  -webkit-backdrop-filter: var(--ios-blur);	  -webkit-backdrop-filter: var(--ios-blur);	Ligero, ok
+6898	box-shadow	  box-shadow: inset 0 0 0 1px transparent;	  box-shadow: inset 0 0 0 1px transparent;	Ligero, ok
+6907	box-shadow	  box-shadow: inset 0 0 0 1.5px var(--ios-primary);	  box-shadow: inset 0 0 0 1.5px var(--ios-primary);	Ligero, ok
+6989	box-shadow	  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);	  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);	Ligero, ok
+7032	box-shadow	  box-shadow: var(--ios-shadow-elevated);	  box-shadow: var(--ios-shadow-elevated);	Ligero, ok
+7042	backdrop-filter	  backdrop-filter: var(--ios-blur);	  backdrop-filter: var(--ios-blur);	Ligero, ok
+7043	backdrop-filter	  -webkit-backdrop-filter: var(--ios-blur);	  -webkit-backdrop-filter: var(--ios-blur);	Ligero, ok
+7224	backdrop-filter	  backdrop-filter: var(--ios-blur);	  backdrop-filter: var(--ios-blur);	Ligero, ok
+7225	backdrop-filter	  -webkit-backdrop-filter: var(--ios-blur);	  -webkit-backdrop-filter: var(--ios-blur);	Ligero, ok
+7262	box-shadow	  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);	  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);	Medio-alto, considerar simplificar
+15700	box-shadow	                box-shadow: 0 -4px 20px rgba(0,0,0,0.15);	                box-shadow: 0 -4px 20px rgba(0,0,0,0.15);	Muy pesado, reducido a 12px
+15935	box-shadow	                box-shadow: 0 2px 4px rgba(0,0,0,0.2);	                box-shadow: 0 2px 4px rgba(0,0,0,0.2);	Ligero, ok
+16009	box-shadow	                    box-shadow: 0 20px 40px rgba(0,0,0,0.25);	                    box-shadow: 0 20px 40px rgba(0,0,0,0.25);	Muy pesado, reducido a 12px
+16864	box-shadow	      box-shadow: 0 4px 12px rgba(0,122,255,0.3);	      box-shadow: 0 4px 12px rgba(0,122,255,0.3);	Medio-alto, considerar simplificar
+17314	backdrop-filter	    backdrop-filter: blur(4px);	    backdrop-filter: blur(4px);	Ligero, ok
+17332	box-shadow	    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);	    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);	Muy pesado, reducido a 12px
+17423	box-shadow	          box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);	          box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);	Medio-alto, considerar simplificar

@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Medilink AI · Gemini Pro · ZROK + Firebase</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d5bba;
+            --gemini-start: #1a73e8;
+            --gemini-end: #8e24aa;
+            --bg: #f0f4f9;
+            --surface: #ffffff;
+            --surface-secondary: #f8fafd;
+            --user-bubble: #e3f2fd;
+            --user-text: #0b3954;
+            --ai-bubble: #ffffff;
+            --ai-text: #1f2a3a;
+            --border-light: #e9ecf0;
+            --border-hover: #d0d9e8;
+            --text-secondary: #5f6b7a;
+            --text-muted: #7e8b9d;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-md: 0 8px 20px rgba(0,0,0,0.06);
+            --radius-lg: 28px;
+            --radius-md: 22px;
+            --radius-sm: 16px;
+            --radius-xs: 12px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .chat-header {
+            background: var(--surface);
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        @media (min-width: 768px) {
+            .chat-header {
+                padding: 16px 24px;
+            }
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--gemini-start), var(--gemini-end));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo-text h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--gemini-start), var(--gemini-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.3px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .logo-text small {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 400;
+            display: block;
+        }
+
+        @media (min-width: 768px) {
+            .logo-text h2 { font-size: 1.3rem; }
+            .logo-text small { font-size: 0.8rem; }
+        }
+
+        .status-badge {
+            background: #e8f0fe;
+            color: var(--primary-dark);
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border: 1px solid rgba(26, 115, 232, 0.15);
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            .status-badge {
+                padding: 6px 14px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .chat-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+            background: var(--bg);
+            height: 100%;
+        }
+
+        #chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 12px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #c0c6d0 #f0f2f5;
+        }
+
+        @media (min-width: 768px) {
+            #chat-box {
+                padding: 24px 20px 16px 20px;
+                gap: 22px;
+            }
+        }
+
+        #chat-box::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        #chat-box::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        #chat-box::-webkit-scrollbar-thumb {
+            background: #c0c6d0;
+            border-radius: 12px;
+        }
+
+        .message {
+            max-width: 92%;
+            display: flex;
+            flex-direction: column;
+            animation: appear 0.25s ease;
+        }
+
+        @media (min-width: 640px) {
+            .message {
+                max-width: 85%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .message {
+                max-width: 80%;
+            }
+        }
+
+        .user-msg {
+            align-self: flex-end;
+        }
+
+        .ai-msg {
+            align-self: flex-start;
+            width: 100%;
+        }
+
+        .bubble {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            position: relative;
+            transition: box-shadow 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .bubble {
+                padding: 16px 20px;
+                font-size: 0.95rem;
+            }
+        }
+
+        .user-msg .bubble {
+            background: var(--user-bubble);
+            color: var(--user-text);
+            border-bottom-right-radius: 6px;
+            border: 1px solid rgba(26, 115, 232, 0.15);
+        }
+
+        .ai-msg .bubble {
+            background: var(--ai-bubble);
+            color: var(--ai-text);
+            border-bottom-left-radius: 6px;
+            border: 1px solid var(--border-light);
+            width: 100%;
+        }
+
+        .highlight-block {
+            background: var(--surface-secondary);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            margin: 12px 0 8px 0;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            position: relative;
+            font-weight: 500;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.03);
+        }
+
+        .highlight-block:first-child {
+            margin-top: 4px;
+        }
+
+        .highlight-block:last-child {
+            margin-bottom: 4px;
+        }
+
+        .highlight-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .highlight-content {
+            font-weight: 400;
+            color: var(--ai-text);
+            line-height: 1.7;
+            padding-right: 32px;
+        }
+
+        .highlight-copy {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: var(--shadow-sm);
+            opacity: 0.7;
+        }
+
+        .highlight-block:hover .highlight-copy {
+            opacity: 1;
+        }
+
+        .highlight-copy:hover {
+            background: #f0f7ff;
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .highlight-copy svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+        }
+
+        .highlight-copy.copied svg {
+            fill: var(--primary);
+        }
+
+        .copy-main-btn {
+            opacity: 0;
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.15s, transform 0.1s;
+            margin-top: 8px;
+            align-self: flex-end;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ai-msg:hover .copy-main-btn {
+            opacity: 1;
+        }
+
+        .copy-main-btn:hover {
+            background: #f5f7fa;
+            border-color: var(--border-hover);
+            transform: scale(1.03);
+        }
+
+        .copy-main-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+        }
+
+        .copy-main-btn.copied svg {
+            fill: var(--primary);
+        }
+
+        .share-btn {
+            opacity: 0;
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.2s, background 0.15s;
+            margin-top: 8px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ai-msg:hover .share-btn {
+            opacity: 1;
+        }
+
+        .share-btn:hover {
+            background: #f5f7fa;
+            border-color: var(--border-hover);
+        }
+
+        .share-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+        }
+
+        .msg-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin: 6px 8px 0 8px;
+        }
+
+        @media (min-width: 768px) {
+            .msg-meta {
+                font-size: 0.7rem;
+            }
+        }
+
+        .ai-msg .msg-meta {
+            justify-content: flex-start;
+        }
+
+        .user-msg .msg-meta {
+            justify-content: flex-end;
+        }
+
+        .preview-container {
+            background: var(--surface);
+            border-top: 1px solid var(--border-light);
+            padding: 10px 16px;
+            display: none;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .preview-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafd;
+            padding: 8px 16px 8px 12px;
+            border-radius: 40px;
+            border: 1px solid var(--border-light);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        #img-preview {
+            height: 40px;
+            width: 40px;
+            object-fit: cover;
+            border-radius: 10px;
+            background: #eef2f6;
+            flex-shrink: 0;
+        }
+
+        #file-name {
+            font-size: 0.8rem;
+            color: #2c3e50;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            border: none;
+            color: #a0aec0;
+            font-size: 1.3rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 4px;
+            transition: color 0.1s;
+        }
+
+        .cancel-btn:hover {
+            color: #e53e3e;
+        }
+
+        .input-area {
+            background: var(--surface);
+            padding: 12px 16px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            border-top: 1px solid var(--border-light);
+            flex-shrink: 0;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.88);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        @media (min-width: 768px) {
+            .input-area {
+                padding: 16px 20px;
+                gap: 12px;
+            }
+        }
+
+        .attach-btn {
+            background: #f1f4f9;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .attach-btn {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        .attach-btn:hover {
+            background: #e4e9f2;
+        }
+
+        .attach-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: #4a5a72;
+        }
+
+        #pregunta {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid var(--border-light);
+            background: #f8fafd;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border 0.15s, box-shadow 0.15s;
+            min-width: 0;
+        }
+
+        @media (min-width: 768px) {
+            #pregunta {
+                padding: 14px 22px;
+                font-size: 0.95rem;
+            }
+        }
+
+        #pregunta:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+            background: white;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, var(--gemini-start), var(--gemini-end));
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .send-btn {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        .send-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .send-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            margin-left: 2px;
+        }
+
+        @media (min-width: 768px) {
+            .send-btn svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        .loading-dots {
+            display: inline-block;
+        }
+
+        .loading-dots span {
+            animation: dots 1.4s infinite;
+            opacity: 0;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dots {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2c3e50;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+
+        .route-indicator {
+            font-size: 0.7rem;
+            background: rgba(26, 115, 232, 0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+            color: var(--primary-dark);
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast-message" id="toast">✅ Copiado al portapapeles</div>
+
+<header class="chat-header">
+    <div class="logo-area">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">
+            <h2>Medilink AI <span class="route-indicator" id="route-indicator">⚡ ZROK</span></h2>
+            <small>Gemini Pro · enrutamiento inteligente</small>
+        </div>
+    </div>
+    <div class="status-badge">✨ copia · comparte</div>
+</header>
+
+<div class="chat-wrapper">
+    <div id="chat-box"></div>
+
+    <div class="preview-container" id="preview-box">
+        <div class="preview-card">
+            <img id="img-preview" src="" alt="">
+            <span id="file-name"></span>
+            <button class="cancel-btn" onclick="cancelarSubida()" title="Cancelar">✕</button>
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="file" id="file-input" accept="image/*,video/*,audio/*,.pdf" style="display:none" onchange="procesarImagen(event)">
+
+        <button class="attach-btn" onclick="document.getElementById('file-input').click()" title="Adjuntar imagen">
+            <svg viewBox="0 0 24 24">
+             <path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.93 1.57 3.5 3.5 3.5s3.5-1.57 3.5-3.5V5c0-2.76-2.24-5-5-5s-5 2.24-5 5v12.5c0 3.87 3.13 7 7 7s7-3.13 7-7V6h-1.5z" />
+            </svg>
+        </button>
+        <input type="text" id="pregunta" placeholder="Describe tu duda o adjunta un examen..." autofocus>
+        <button class="send-btn" onclick="enviarConsulta()" title="Enviar">
+            <svg viewBox="0 0 24 24">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+        </button>
+    </div>
+</div>
+
+
+
+
+
+
+
+<script>
+    (function() {
+        // ---------- CONFIGURACIÓN ----------
+        const BASE_URL = "https://medilink-2026-default-rtdb.firebaseio.com/consultas";
+        const URL_ZROK = "https://c1dln6sbse7j.share.zrok.io/medilink-api";
+        const LIMITE_FIREBASE = 2 * 1024 * 1024; // 2MB
+        const TIMEOUT_ZROK = 300000; // 5 minutos en milisegundos
+
+        let imagenBase64 = "";
+        let mimeTypeActual = "";
+        let mensajesPrevios = [];
+        let userScrolledUp = false;
+        let scrollDebounce = null;
+        let escuchandoFirebase = {};
+
+        const chatBox = document.getElementById('chat-box');
+        const toast = document.getElementById('toast');
+        const routeIndicator = document.getElementById('route-indicator');
+
+        // ---------- UTILIDADES ----------
+        function showToast(texto) {
+            toast.textContent = texto || '✅ Copiado';
+            toast.style.opacity = '1';
+            setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+        }
+
+        function isScrolledToBottom() {
+            const threshold = 40;
+            return chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < threshold;
+        }
+
+        function scrollToBottom(force = false) {
+            if (force || !userScrolledUp) {
+                chatBox.scrollTo({ top: chatBox.scrollHeight, behavior: 'smooth' });
+            }
+        }
+
+        chatBox.addEventListener('scroll', () => {
+            if (scrollDebounce) clearTimeout(scrollDebounce);
+            scrollDebounce = setTimeout(() => {
+                if (isScrolledToBottom()) {
+                    userScrolledUp = false;
+                } else {
+                    userScrolledUp = true;
+                }
+            }, 100);
+        });
+
+        // ---------- FUNCIÓN PARA CONVERTIR A BASE64 ----------
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = error => reject(error);
+        });
+
+        // ---------- FUNCIÓN PARA CREAR MENSAJE PENDING INMEDIATO ----------
+        function crearMensajePending(textoPregunta, timestamp = Date.now()) {
+            const idTemp = "pending_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
+
+            const pedido = {
+                texto_medico: textoPregunta,
+                status: "pending",
+                respuesta: "",
+                archivo_base64: "",
+                timestamp: timestamp,
+                ruta: "pending"
+            };
+
+            // Guardar en Firebase para que aparezca inmediatamente
+            fetch(`${BASE_URL}/${idTemp}.json`, {
+                method: 'PUT',
+                body: JSON.stringify(pedido)
+            }).catch(e => console.warn("Error creando pending:", e));
+
+            return idTemp;
+        }
+
+        // ---------- FUNCIÓN PARA ACTUALIZAR MENSAJE PENDING A COMPLETED ----------
+        function actualizarMensajeCompleted(idPending, respuestaTexto, ruta = "zrok") {
+            const updateData = {
+                status: "completed",
+                respuesta: respuestaTexto,
+                ruta: ruta
+            };
+
+            fetch(`${BASE_URL}/${idPending}.json`, {
+                method: 'PATCH',
+                body: JSON.stringify(updateData)
+            }).catch(e => console.error("Error actualizando mensaje:", e));
+        }
+
+
+
+
+// ---------- PROCESAR ARCHIVO MULTIMODAL (Imagen, Audio, Video, PDF) ----------
+window.procesarImagen = function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    console.log("📂 Archivo detectado:", file.name, file.size, file.type);
+
+    mimeTypeActual = file.type || "application/octet-stream";
+
+    const previewBox = document.getElementById('preview-box');
+    const imgPreview = document.getElementById('img-preview');
+    const fileNameDisplay = document.getElementById('file-name');
+
+    let nombre = file.name;
+    if (nombre.length > 30) nombre = nombre.substr(0, 27) + '…';
+    fileNameDisplay.innerText = nombre;
+    previewBox.style.display = 'flex';
+
+    // 🚫 VALIDACIÓN GLOBAL DE TAMAÑO (evita romper FileReader)
+    const MAX_SIZE = 25 * 1024 * 1024; // 25MB
+    if (file.size > MAX_SIZE) {
+        showToast("❌ Archivo demasiado grande (máx 25MB)");
+        cancelarSubida();
+        return;
+    }
+
+    // ---------- 1. IMÁGENES ----------
+    if (mimeTypeActual.startsWith('image/')) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            const img = new Image();
+            img.src = e.target.result;
+
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                let width = img.width;
+                let height = img.height;
+
+                const MAX_WIDTH = 1024;
+                if (width > MAX_WIDTH) {
+                    height *= MAX_WIDTH / width;
+                    width = MAX_WIDTH;
+                }
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                // ✅ Base64 comprimido
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                imagenBase64 = dataUrl.split(',')[1];
+
+                imgPreview.src = dataUrl;
+
+                console.log("✅ Imagen comprimida OK");
+            };
+
+            img.onerror = function() {
+                console.error("❌ Error cargando imagen");
+                showToast("❌ Error al procesar la imagen");
+                cancelarSubida();
+            };
+        };
+
+        reader.onerror = function() {
+            console.error("❌ FileReader error:", reader.error);
+            showToast("❌ Error al leer la imagen");
+            cancelarSubida();
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+    // ---------- 2. PDF, AUDIO, VIDEO ----------
+    else {
+
+        // 🎯 Icono según tipo
+        if (mimeTypeActual.includes('pdf')) {
+            imgPreview.src = "https://cdn-icons-png.flaticon.com/512/337/337946.png";
+        } else if (mimeTypeActual.includes('audio')) {
+            imgPreview.src = "https://cdn-icons-png.flaticon.com/512/3208/3208665.png";
+        } else if (mimeTypeActual.includes('video')) {
+            imgPreview.src = "https://cdn-icons-png.flaticon.com/512/3208/3208754.png";
+        } else {
+            imgPreview.src = "https://cdn-icons-png.flaticon.com/512/1091/1091916.png";
+        }
+
+        // ⚡ OPTIMIZACIÓN CLAVE:
+        // 👉 PDFs NO se convierten a Base64 aquí
+        // 👉 Se enviarán directo en enviarConsulta (evita errores)
+
+        if (mimeTypeActual.includes('pdf')) {
+            console.log("📄 PDF detectado → se enviará directo (sin Base64)");
+            imagenBase64 = ""; // importante
+            return;
+        }
+
+        // ---------- OTROS ARCHIVOS (audio/video/etc) ----------
+        toBase64(file)
+            .then(base64 => {
+                imagenBase64 = base64;
+                console.log("✅ Archivo convertido a Base64");
+            })
+            .catch(err => {
+                console.error("❌ ERROR REAL FileReader:", err);
+                showToast("❌ Error al leer archivo");
+                cancelarSubida();
+            });
+    }
+};
+
+
+        window.cancelarSubida = function() {
+            imagenBase64 = "";
+            mimeTypeActual = "";
+            document.getElementById('preview-box').style.display = 'none';
+            document.getElementById('file-input').value = "";
+            console.log("🗑️ Subida cancelada");
+        };
+
+
+
+
+// ---------- MOSTRAR RESPUESTA DIRECTA (para ZROK) ----------
+function mostrarRespuesta(respuestaTexto, preguntaTexto, idPending, timestamp = Date.now()) {
+    console.log("📥 Recibido de ZROK, actualizando mensaje pending...");
+
+    // Actualizar el mensaje pending a completed
+    if (idPending) {
+        actualizarMensajeCompleted(idPending, respuestaTexto, "zrok");
+    } else {
+        // Fallback: crear nuevo mensaje completed
+        const idTemp = "zrok_" + Date.now();
+        const pedido = {
+            texto_medico: preguntaTexto,
+            status: "completed",
+            respuesta: respuestaTexto,
+            archivo_base64: "",
+            timestamp: timestamp,
+            ruta: "zrok"
+        };
+        fetch(`${BASE_URL}/${idTemp}.json`, {
+            method: 'PUT',
+            body: JSON.stringify(pedido)
+        }).catch(e => console.error("Error guardando respuesta:", e));
+    }
+
+    // Forzar actualización
+    mensajesPrevios = [];
+    setTimeout(cargarChat, 100);
+    showToast("✅ Análisis médico recibido");
+}
+
+// ---------- ENVIAR CONSULTA CON DECISIÓN INTELIGENTE ----------
+window.enviarConsulta = async function() {
+    const input = document.getElementById('pregunta');
+    const texto = input.value.trim();
+    const fileInput = document.getElementById('file-input');
+    const archivo = fileInput.files[0];
+
+    if (!texto && !imagenBase64 && !archivo) {
+        showToast("Escribe una pregunta o adjunta un archivo");
+        return;
+    }
+
+    // Si hay archivo en fileInput pero no en preview, procesarlo
+    let base64ParaEnviar = imagenBase64;
+    let mimeParaEnviar = mimeTypeActual;
+
+    if (archivo && !imagenBase64) {
+
+        // ✅ FIX: NO convertir PDFs a Base64
+        if (archivo.type.includes("pdf")) {
+            console.log("📄 PDF detectado → se enviará sin Base64");
+            base64ParaEnviar = null;
+            mimeParaEnviar = archivo.type;
+        } else {
+            try {
+                showToast("Procesando archivo...");
+                base64ParaEnviar = await toBase64(archivo);
+                mimeParaEnviar = archivo.type;
+            } catch (e) {
+                console.error("Error real:", e);
+                alert("Error al procesar el archivo");
+                return;
+            }
+        }
+    }
+
+    // Limpiar UI inmediatamente (feedback instantáneo)
+    const preguntaTexto = texto || "📷 " + (archivo ? archivo.name : "Archivo adjunto");
+    input.value = "";
+    cancelarSubida();
+
+    // Crear mensaje pending instantáneo
+    const idPending = crearMensajePending(preguntaTexto, Date.now());
+
+    // Scroll al fondo para ver el mensaje pending
+    setTimeout(() => scrollToBottom(true), 100);
+
+    // Guardar referencia
+    const preguntaOriginal = texto;
+    const base64Original = base64ParaEnviar;
+    const mimeOriginal = mimeParaEnviar;
+
+    // ✅ FIX: también enviar PDF por ZROK siempre
+    if (archivo && (archivo.size > LIMITE_FIREBASE || archivo.type.includes("pdf"))) {
+
+        console.log("🚀 Archivo pesado o PDF. Usando ZROK...");
+        routeIndicator.textContent = "⚡ ZROK";
+        routeIndicator.style.background = "rgba(142, 36, 170, 0.1)";
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => {
+            controller.abort();
+            alert("⚠️ Tiempo agotado. El archivo es muy grande o la conexión falló");
+
+            actualizarMensajeCompleted(
+                idPending,
+                "⚠️ Tiempo agotado. El archivo es muy grande o la conexión falló",
+                "error"
+            );
+        }, TIMEOUT_ZROK);
+
+        try {
+            showToast("Enviando archivo (ZROK)...");
+
+            let res;
+
+            // ✅ FIX: PDF se envía como FormData (no JSON)
+            if (archivo.type.includes("pdf")) {
+                const formData = new FormData();
+                formData.append("file", archivo);
+                formData.append("pregunta", preguntaOriginal);
+
+                res = await fetch(URL_ZROK, {
+                    method: 'POST',
+                    body: formData,
+                    signal: controller.signal
+                });
+
+            } else {
+                res = await fetch(URL_ZROK, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        pregunta: preguntaOriginal,
+                        archivo: base64Original,
+                        mime: mimeOriginal
+                    }),
+                    signal: controller.signal
+                });
+            }
+
+            clearTimeout(timeoutId);
+
+            if (!res.ok) throw new Error("Error en ZROK");
+
+            const data = await res.json();
+            mostrarRespuesta(data.respuesta, preguntaTexto, idPending, Date.now());
+
+        } catch (error) {
+            clearTimeout(timeoutId);
+
+            if (error.name === 'AbortError') {
+                console.log("⏱️ Petición abortada por timeout");
+            } else {
+                console.error("Error con ZROK:", error);
+                showToast("Error con ZROK, intentando con Firebase...");
+
+                const id = "fb_fallback_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
+                const pedido = {
+                    texto_medico: preguntaTexto,
+                    status: "pending",
+                    respuesta: "",
+                    archivo_base64: base64Original || "",
+                    timestamp: Date.now(),
+                    fallback: true
+                };
+
+                await fetch(`${BASE_URL}/${id}.json`, {
+                    method: 'PUT',
+                    body: JSON.stringify(pedido)
+                });
+            }
+        }
+
+    } else {
+        // RUTA FIREBASE
+        console.log("☁️ Usando vía estándar FIREBASE...");
+        routeIndicator.textContent = "☁️ Firebase";
+        routeIndicator.style.background = "rgba(26, 115, 232, 0.1)";
+
+        const pedidoActualizado = {
+            archivo_base64: base64Original || "",
+            mime_type: mimeOriginal || "",
+            ruta: "firebase"
+        };
+
+        try {
+            await fetch(`${BASE_URL}/${idPending}.json`, {
+                method: 'PATCH',
+                body: JSON.stringify(pedidoActualizado)
+            });
+        } catch (e) {
+            console.error("Error actualizando pending con archivo:", e);
+        }
+    }
+};
+
+
+
+
+
+
+        // ---------- FUNCIONES DE COPIAR Y COMPARTIR ----------
+        window.copyToClipboard = function(text, btnElement, showToastMsg = true) {
+            navigator.clipboard.writeText(text).then(() => {
+                if (btnElement) {
+                    btnElement.classList.add('copied');
+                    setTimeout(() => btnElement.classList.remove('copied'), 800);
+                }
+                if (showToastMsg) showToast('📋 Copiado');
+            }).catch(() => {
+                alert('No se pudo copiar el texto');
+            });
+        };
+
+        window.shareContent = function(text) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Medilink AI',
+                    text: text,
+                }).catch(() => {});
+            } else {
+                copyToClipboard(text, null, true);
+                showToast('📋 Texto copiado (compartir no soportado)');
+            }
+        };
+
+        // ---------- GENERAR HTML CON BLOQUES DESTACADOS ----------
+        function mensajeToHtml(msg) {
+            const userMsg = msg.texto_medico || "Consulta";
+            const aiStatus = msg.status;
+            let aiRespuesta = msg.respuesta || "";
+            const tiempo = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const ruta = msg.ruta || (msg.archivo_base64 ? (msg.archivo_base64.length > 1000000 ? "zrok" : "firebase") : "firebase");
+
+            // Procesar la respuesta para detectar partes importantes
+            let respuestaHtml = '';
+            if (aiRespuesta) {
+                const lineas = aiRespuesta.split('\n');
+                let buffer = '';
+
+                lineas.forEach(linea => {
+                    const lower = linea.toLowerCase();
+                    if (lower.includes('diagnóstico') || lower.includes('recomendación') || lower.includes('importante') || lower.includes('nota:')) {
+                        if (buffer) {
+                            respuestaHtml += `<div class="highlight-content">${buffer.replace(/\n/g, '<br>')}</div>`;
+                            buffer = '';
+                        }
+
+                        respuestaHtml += `<div class="highlight-block">`;
+                        respuestaHtml += `<div class="highlight-header">🔍 ${linea.split(':')[0] || 'Importante'}</div>`;
+
+                        const partes = linea.split(':');
+                        if (partes.length > 1) {
+                            const contenido = partes.slice(1).join(':').trim();
+                            respuestaHtml += `<div class="highlight-content">${contenido}</div>`;
+                        } else {
+                            respuestaHtml += `<div class="highlight-content">${linea}</div>`;
+                        }
+
+                        const textoParaCopiar = partes.length > 1 ? partes.slice(1).join(':').trim() : linea;
+                        respuestaHtml += `<button class="highlight-copy" onclick="copyToClipboard('${textoParaCopiar.replace(/'/g, "\\'").replace(/"/g, '&quot;')}', this, true)" title="Copiar este fragmento">
+                            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        </button>`;
+                        respuestaHtml += `</div>`;
+                    } else {
+                        buffer += linea + '\n';
+                    }
+                });
+
+                if (buffer) {
+                    respuestaHtml += `<div class="highlight-content">${buffer.replace(/\n/g, '<br>')}</div>`;
+                }
+            } else {
+                respuestaHtml = aiRespuesta.replace(/\n/g, '<br>');
+            }
+
+            const respuestaCompleta = aiRespuesta;
+
+            let aiHtml = '';
+            if (aiStatus === 'completed') {
+                aiHtml = `
+                    <div class="message ai-msg" data-id="${msg.id}">
+                        <div class="bubble">
+                            ${respuestaHtml || '...'}
+                        </div>
+                        <div class="msg-actions">
+                            <button class="share-btn" onclick="shareContent('${respuestaCompleta.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')" title="Compartir">
+                                <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                            </button>
+                            <button class="copy-main-btn" onclick="copyToClipboard('${respuestaCompleta.replace(/'/g, "\\'").replace(/"/g, '&quot;')}', this, true)" title="Copiar respuesta completa">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                            </button>
+                        </div>
+                        <div class="msg-meta">
+                            <span>${tiempo}</span>
+                            <span style="opacity:0.6;">${ruta === 'zrok' ? '⚡ directo' : ruta === 'error' ? '❌ error' : '☁️ firebase'}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                aiHtml = `
+                    <div class="message ai-msg" data-id="${msg.id}">
+                        <div class="bubble"><span class="loading-dots">🩺 Gemini analiza<span>.</span><span>.</span><span>.</span></span></div>
+                        <div class="msg-meta"><span>${tiempo}</span></div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="message user-msg" data-id="${msg.id}">
+                    <div class="bubble">${userMsg}</div>
+                    <div class="msg-meta"><span>${tiempo}</span></div>
+                </div>
+                ${aiHtml}
+            `;
+        }
+
+        // ---------- RENDERIZAR MENSAJES ----------
+        function renderMessages(messages) {
+            if (!messages || messages.length === 0) return;
+
+            const sorted = [...messages].sort((a, b) => a.timestamp - b.timestamp);
+
+            if (mensajesPrevios.length === 0) {
+                let html = '';
+                sorted.forEach(msg => { html += mensajeToHtml(msg); });
+                chatBox.innerHTML = html;
+                mensajesPrevios = sorted;
+                scrollToBottom(true);
+                return;
+            }
+
+            if (sorted.length !== mensajesPrevios.length) {
+                const oldScroll = chatBox.scrollTop;
+                const oldHeight = chatBox.scrollHeight;
+                let html = '';
+                sorted.forEach(msg => { html += mensajeToHtml(msg); });
+                chatBox.innerHTML = html;
+                if (!userScrolledUp) {
+                    scrollToBottom(true);
+                } else {
+                    chatBox.scrollTop = oldScroll + (chatBox.scrollHeight - oldHeight);
+                }
+                mensajesPrevios = sorted;
+                return;
+            }
+
+            let necesitaActualizar = false;
+            for (let i = 0; i < sorted.length; i++) {
+                if (sorted[i].status !== mensajesPrevios[i]?.status || sorted[i].respuesta !== mensajesPrevios[i]?.respuesta) {
+                    necesitaActualizar = true;
+                    break;
+                }
+            }
+
+            if (necesitaActualizar) {
+                const oldScroll = chatBox.scrollTop;
+                const oldHeight = chatBox.scrollHeight;
+                let html = '';
+                sorted.forEach(msg => { html += mensajeToHtml(msg); });
+                chatBox.innerHTML = html;
+                if (!userScrolledUp) {
+                    scrollToBottom(true);
+                } else {
+                    chatBox.scrollTop = oldScroll + (chatBox.scrollHeight - oldHeight);
+                }
+                mensajesPrevios = sorted;
+            }
+        }
+
+        // ---------- CARGAR DESDE FIREBASE ----------
+        async function cargarChat() {
+            try {
+                const res = await fetch(`${BASE_URL}.json`);
+                const data = await res.json();
+                if (!data) {
+                    renderMessages([]);
+                    return;
+                }
+                const lista = Object.keys(data).map(key => ({ id: key, ...data[key] }));
+                renderMessages(lista);
+            } catch (e) { }
+        }
+
+        // ---------- EVENTOS ----------
+        document.getElementById('pregunta').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') enviarConsulta();
+        });
+
+        // ---------- INICIALIZAR ----------
+        window.onload = () => {
+            cargarChat();
+            setInterval(cargarChat, 3000);
+            routeIndicator.textContent = "⚡ ZROK/Firebase";
+        };
+    })();
+</script>
+
+
+
+
+
+</body>
+</html>

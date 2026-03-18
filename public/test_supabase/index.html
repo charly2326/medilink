@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subida de PDF - Sistema Avanzado</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2vh;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 95vw;
+      max-width: 550px;
+      height: 95vh;
+      max-height: 800px;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(to right, #4f46e5, #7c3aed);
+      color: white;
+      padding: 2.5vh 3vw;
+      text-align: center;
+      flex-shrink: 0;
+      min-height: 15vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .header h1 {
+      font-size: clamp(20px, 4vw, 26px);
+      margin-bottom: 0.5vh;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: clamp(14px, 2vw, 16px);
+    }
+
+    .upload-area {
+      padding: 2vh 3vw;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      max-height: calc(95vh - 15vh - 8vh); /* Restamos header y footer */
+    }
+
+
+    /* Ocultar scrollbar pero mantener funcionalidad */
+    .upload-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    
+    .upload-area::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 10px;
+    }
+    
+    .upload-area::-webkit-scrollbar-thumb {
+      background: #c7d2fe;
+      border-radius: 10px;
+    }
+
+
+
+
+
+    .upload-box {
+      border: 3px dashed #c7d2fe;
+      position: relative;
+      border-radius: 15px;
+      padding: clamp(20px, 5vh, 40px) clamp(15px, 3vw, 20px);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: #f8fafc;
+      margin-bottom: 2vh;
+      flex-shrink: 0;
+    }
+
+    .upload-box:hover, .upload-box.dragover {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+    }
+
+    .upload-icon {
+      font-size: clamp(40px, 8vw, 60px);
+      color: #4f46e5;
+      margin-bottom: 1.5vh;
+    }
+
+    .upload-box h3 {
+      color: #334155;
+      margin-bottom: 1vh;
+      font-size: clamp(16px, 3vw, 20px);
+      line-height: 1.4;
+    }
+
+    .upload-box p {
+      color: #64748b;
+      margin-bottom: 2vh;
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.4;
+    }
+
+
+.upload-box input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+
+
+    .browse-btn {
+      background: linear-gradient(to right, #4f46e5, #7c3aed);
+      color: white;
+      border: none;
+      padding: clamp(10px, 2vh, 12px) clamp(20px, 4vw, 30px);
+      border-radius: 50px;
+      font-size: clamp(14px, 2vw, 16px);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+      min-height: 44px;
+    }
+
+    .browse-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(79, 70, 229, 0.4);
+    }
+
+    .browse-btn:active {
+      transform: translateY(0);
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .selected-file {
+      background-color: #f1f5f9;
+      border-radius: 12px;
+      padding: clamp(15px, 2.5vh, 20px);
+      margin-top: 1.5vh;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .selected-file.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: clamp(10px, 2vw, 15px);
+    }
+
+    .file-icon {
+      font-size: clamp(30px, 6vw, 40px);
+      color: #4f46e5;
+      flex-shrink: 0;
+    }
+
+    .file-details {
+      flex-grow: 1;
+      text-align: left;
+      min-width: 0; /* Permite que el texto se ajuste */
+    }
+
+    .file-name {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.5vh;
+      word-break: break-all;
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.3;
+    }
+
+    .file-size {
+      color: #64748b;
+      font-size: clamp(12px, 1.8vw, 14px);
+    }
+
+    .upload-progress {
+      margin-top: 2vh;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .upload-progress.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .progress-container {
+      background-color: #e2e8f0;
+      border-radius: 50px;
+      height: clamp(10px, 1.5vh, 12px);
+      overflow: hidden;
+      margin-bottom: 1vh;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(to right, #4f46e5, #7c3aed);
+      border-radius: 50px;
+      transition: width 0.5s ease;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      color: #475569;
+      font-size: clamp(12px, 1.8vw, 14px);
+      font-weight: 500;
+    }
+
+    .upload-status {
+      text-align: center;
+      padding: clamp(15px, 2.5vh, 20px);
+      border-radius: 12px;
+      margin-top: 2vh;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .upload-status.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .success-status {
+      background-color: #d1fae5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .error-status {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .status-icon {
+      font-size: clamp(35px, 7vw, 50px);
+      margin-bottom: 1vh;
+    }
+
+    .status-message {
+      font-size: clamp(16px, 2.5vw, 18px);
+      font-weight: 600;
+      margin-bottom: 0.5vh;
+    }
+
+    .status-details {
+      font-size: clamp(12px, 1.8vw, 14px);
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1.5vh 3vw;
+      color: #64748b;
+      font-size: clamp(12px, 1.8vw, 14px);
+      border-top: 1px solid #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .close-btn {
+      background: linear-gradient(to right, #10b981, #059669);
+      color: white;
+      border: none;
+      padding: clamp(10px, 2vh, 12px) clamp(20px, 4vw, 30px);
+      border-radius: 50px;
+      font-size: clamp(14px, 2vw, 16px);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      margin-top: 2vh;
+      display: none;
+      min-height: 44px;
+      width: 100%;
+      max-width: 250px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .close-btn.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .close-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      display: inline-block;
+      animation: spin 1.5s linear infinite;
+    }
+
+    /* Media queries para ajustes específicos */
+    @media (max-width: 600px) and (max-height: 700px) {
+      .container {
+        height: 98vh;
+        max-height: 98vh;
+      }
+      
+      .header {
+        padding: 1.5vh 3vw;
+        min-height: 12vh;
+      }
+      
+      .upload-area {
+        padding: 1.5vh 3vw;
+      }
+      
+      .upload-box {
+        padding: 2vh 3vw;
+        margin-bottom: 1.5vh;
+      }
+      
+      .upload-icon {
+        margin-bottom: 1vh;
+      }
+      
+      .upload-box h3 {
+        margin-bottom: 0.5vh;
+      }
+      
+      .upload-box p {
+        margin-bottom: 1.5vh;
+      }
+    }
+
+    @media (max-height: 600px) {
+      .container {
+        max-height: 95vh;
+      }
+      
+      .header h1 {
+        font-size: 18px;
+      }
+      
+      .header p {
+        font-size: 13px;
+      }
+      
+      .upload-icon {
+        font-size: 35px;
+      }
+      
+      .upload-box h3 {
+        font-size: 16px;
+      }
+      
+      .upload-box p {
+        font-size: 14px;
+      }
+    }
+
+    /* Clase para centrar contenido */
+    .text-center {
+      text-align: center;
+      margin-top: auto;
+      padding-top: 1vh;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-file-pdf"></i> Subida de PDF</h1>
+      <p>Sube tus documentos PDF de forma segura y rápida</p>
+    </div>
+
+    <div class="upload-area">
+      <div class="upload-box" id="uploadBox">
+        <div class="upload-icon">
+          <i class="fas fa-cloud-upload-alt"></i>
+        </div>
+        <h3>Arrastra y suelta tu archivo PDF</h3>
+        <p>o haz clic para seleccionar desde tu dispositivo</p>
+        <button class="browse-btn" id="browseBtn">Examinar archivos</button>
+        <input type="file" id="pdfFile" class="file-input" accept="application/pdf" />
+      </div>
+
+      <div class="selected-file" id="selectedFile">
+        <div class="file-info">
+          <div class="file-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="file-details">
+            <div class="file-name" id="fileName">archivo.pdf</div>
+            <div class="file-size" id="fileSize">0 KB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-progress" id="uploadProgress">
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text">
+          <span>Subiendo...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+      </div>
+
+      <div class="upload-status" id="uploadStatus">
+        <div class="status-icon" id="statusIcon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="status-message" id="statusMessage">¡Subida exitosa!</div>
+        <div class="status-details" id="statusDetails">Tu archivo se ha subido correctamente.</div>
+      </div>
+
+      <div class="text-center">
+        <button class="close-btn" id="closeBtn">Cerrar ventana</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Sistema de subida de PDF • Los archivos se procesan de forma segura</p>
+    </div>
+  </div>
+
+  <!-- 🔹 Supabase CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+
+
+
+
+
+
+<script type="module">
+
+
+
+
+
+
+
+
+
+
+
+  // ==================== CONFIGURACIÓN SUPABASE ====================
+  const SUPABASE_URL = "https://ypicglnhcyxygijrwwgo.supabase.co";
+  
+  // USA ESTA LLAVE (LA QUE EMPIEZA POR eyJ)
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlwaWNnbG5oY3l4eWdpanJ3d2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njc4MjA0NjAsImV4cCI6MjA4MzM5NjQ2MH0.HNu8p3HfBkODs_qIDiDuqolm7cNnorxhxBGzPptvyv4";
+
+  // Inicializar Supabase con manejo de errores
+  let supabaseClient;
+  try {
+    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    console.log("✅ Cliente de Supabase configurado con la llave correcta");
+  } catch (error) {
+    console.error("Error al inicializar Supabase:", error);
+  }
+
+
+  // ==================== ELEMENTOS DOM ====================
+  const elements = {
+    pdfFile: document.getElementById("pdfFile"),
+    uploadBox: document.getElementById("uploadBox"),
+    browseBtn: document.getElementById("browseBtn"),
+    selectedFile: document.getElementById("selectedFile"),
+    fileName: document.getElementById("fileName"),
+    fileSize: document.getElementById("fileSize"),
+    uploadProgress: document.getElementById("uploadProgress"),
+    progressBar: document.getElementById("progressBar"),
+    progressPercent: document.getElementById("progressPercent"),
+    uploadStatus: document.getElementById("uploadStatus"),
+    statusIcon: document.getElementById("statusIcon"),
+    statusMessage: document.getElementById("statusMessage"),
+    statusDetails: document.getElementById("statusDetails"),
+    closeBtn: document.getElementById("closeBtn")
+  };
+
+  // Desestructurar elementos para fácil acceso
+  const { 
+    pdfFile, uploadBox, browseBtn, selectedFile, fileName, 
+    fileSize, uploadProgress, progressBar, progressPercent, 
+    uploadStatus, statusIcon, statusMessage, statusDetails, closeBtn 
+  } = elements;
+
+  // ==================== VARIABLES DE ESTADO ====================
+  let isUploading = false;
+  let uploadTimeout = null;
+  let progressInterval = null;
+
+  // ==================== DETECCIÓN DE DISPOSITIVO ====================
+  const isMobile = (() => {
+    return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+           ('ontouchstart' in window) ||
+           (navigator.maxTouchPoints > 0);
+  })();
+
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+  // ==================== UTILIDADES ====================
+  const formatFileSize = (bytes) => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
+
+  const isValidPDF = (file) => {
+    // Validación múltiple para diferentes tipos MIME
+    const validTypes = [
+      'application/pdf', 
+      'application/x-pdf', 
+      'application/acrobat', 
+      'applications/vnd.pdf',
+      'text/pdf', 
+      'text/x-pdf'
+    ];
+    return validTypes.includes(file.type) || file.name.toLowerCase().endsWith('.pdf');
+  };
+
+  const cleanup = () => {
+    if (progressInterval) clearInterval(progressInterval);
+    if (uploadTimeout) clearTimeout(uploadTimeout);
+    isUploading = false;
+  };
+
+  // ==================== EVENTOS DE APERTURA (SIMPLIFICADO Y SEGURO) ====================
+  // Función limpia sin lógica compleja de bloqueo
+  const openFileSelector = (e) => {
+    // Solo detenemos la propagación para que no burbujee, 
+    // pero NO prevenimos el comportamiento por defecto del click
+    if (e) e.stopPropagation();
+    
+    if (pdfFile) {
+      pdfFile.click();
+    }
+  };
+
+  // USAR SOLO CLICK. Es compatible con táctil y mouse.
+  browseBtn.addEventListener("click", openFileSelector);
+  uploadBox.addEventListener("click", openFileSelector);
+
+  // ==================== DRAG & DROP ====================
+  uploadBox.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadBox.classList.add("dragover");
+  });
+
+  uploadBox.addEventListener("dragleave", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadBox.classList.remove("dragover");
+  });
+
+  uploadBox.addEventListener("drop", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    uploadBox.classList.remove("dragover");
+
+    if (e.dataTransfer.files.length) {
+      const file = e.dataTransfer.files[0];
+      if (isValidPDF(file)) {
+        pdfFile.files = e.dataTransfer.files;
+        handleFileSelect();
+      } else {
+        showErrorStatus("Formato no válido", "Solo se permiten archivos PDF");
+      }
+    }
+  });
+
+  // ==================== MANEJADOR DE SELECCIÓN ====================
+  const handleFileSelect = () => {
+    // Limpiar estados anteriores
+    cleanup();
+    
+    if (!pdfFile.files.length) return;
+
+    const file = pdfFile.files[0];
+
+    // Validar PDF
+    if (!isValidPDF(file)) {
+      showErrorStatus(
+        "Formato no válido", 
+        "Por favor, selecciona un archivo PDF válido."
+      );
+      pdfFile.value = "";
+      return;
+    }
+
+    // Validar tamaño (5MB para móvil, 10MB para PC)
+    const maxSizeMB = isMobile ? 5 : 10;
+    if (file.size > maxSizeMB * 1024 * 1024) {
+      showErrorStatus(
+        "Archivo demasiado grande", 
+        `Máximo ${maxSizeMB}MB. Tu archivo: ${(file.size / 1024 / 1024).toFixed(2)}MB`
+      );
+      pdfFile.value = "";
+      return;
+    }
+
+    // Mostrar información del archivo
+    fileName.textContent = file.name;
+    fileSize.textContent = formatFileSize(file.size);
+    selectedFile.classList.add("show");
+
+    // Iniciar subida después de 1 segundo
+    uploadTimeout = setTimeout(() => {
+      uploadFile(file);
+    }, 1000);
+  };
+
+  pdfFile.addEventListener("change", handleFileSelect);
+
+  // ==================== SUBIDA A SUPABASE ====================
+  const uploadFile = async (file) => {
+    // Prevenir múltiples subidas
+    if (isUploading) return;
+    isUploading = true;
+
+    // Validar Supabase
+    if (!supabaseClient) {
+      showErrorStatus("Error de configuración", "No se pudo inicializar el servicio de subida");
+      isUploading = false;
+      return;
+    }
+
+    // Mostrar progreso
+    uploadProgress.classList.add("show");
+    
+    // Simular progreso
+    let progress = 0;
+    progressInterval = setInterval(() => {
+      if (progress >= 90) return;
+      progress += Math.random() * 10 + 5;
+      if (progress > 90) progress = 90;
+      progressBar.style.width = `${progress}%`;
+      progressPercent.textContent = `${Math.round(progress)}%`;
+    }, 300);
+
+    // Preparar archivo
+    const timestamp = Date.now();
+    const sanitizedName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_');
+    const uniqueFileName = `${timestamp}_${sanitizedName}`;
+
+    // Crear abort controller para timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 segundos timeout
+
+    try {
+      // Subir a Supabase
+      const { data, error } = await supabaseClient
+        .storage
+        .from("Pdfs")
+        .upload(uniqueFileName, file, { 
+          cacheControl: "3600", 
+          upsert: false 
+        });
+
+      clearTimeout(timeoutId);
+
+      if (error) throw error;
+
+      // Obtener URL pública
+      const { data: urlData } = supabaseClient
+        .storage
+        .from("Pdfs")
+        .getPublicUrl(data.path);
+
+      const publicUrl = urlData.publicUrl;
+
+      // Completar progreso
+      clearInterval(progressInterval);
+      progressBar.style.width = "100%";
+      progressPercent.textContent = "100%";
+
+      // Mostrar éxito
+      showSuccessStatus(file.name, publicUrl);
+
+      // Notificar al padre
+      setTimeout(() => {
+        try {
+          window.parent.postMessage({
+            type: "pdf-uploaded",
+            fileName: file.name,
+            pdfUrl: publicUrl,
+            timestamp: timestamp
+          }, "*");
+        } catch (e) {
+          console.warn("No se pudo notificar al padre:", e);
+        }
+
+        closeBtn.classList.add("show");
+      }, 2000);
+
+    } catch (err) {
+      clearTimeout(timeoutId);
+      clearInterval(progressInterval);
+      
+      console.error("Error en subida:", err);
+
+      let errorMessage = "Error al subir el archivo";
+      let errorDetails = "";
+
+      if (err.name === 'AbortError') {
+        errorDetails = "Tiempo de espera agotado. Verifica tu conexión.";
+      } else if (err.message?.includes("Failed to fetch")) {
+        errorDetails = isMobile 
+          ? "Error de conexión. Verifica tus datos móviles o WiFi."
+          : "Error de conexión. Verifica tu red y configuración CORS.";
+      } else if (err.message?.includes("bucket")) {
+        errorDetails = "Error de configuración del bucket en Supabase";
+      } else {
+        errorDetails = err.message || "Error desconocido";
+      }
+
+      showErrorStatus(errorMessage, errorDetails);
+      pdfFile.value = "";
+    } finally {
+      isUploading = false;
+    }
+  };
+
+  // ==================== FUNCIONES DE ESTADO ====================
+  const showSuccessStatus = (fileName, fileUrl) => {
+    // Limpiar
+    uploadProgress.classList.remove("show");
+    selectedFile.classList.remove("show");
+    
+    // Configurar
+    statusIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+    statusMessage.textContent = "¡Subida exitosa!";
+    statusDetails.innerHTML = `El archivo <strong>${fileName}</strong> se ha subido correctamente.`;
+    
+    // Aplicar estilos
+    uploadStatus.className = "upload-status success-status show";
+    statusIcon.style.animation = "pulse 1s ease";
+    
+    // Reset input
+    pdfFile.value = "";
+  };
+
+  const showErrorStatus = (title, message) => {
+    // Limpiar
+    uploadProgress.classList.remove("show");
+    selectedFile.classList.remove("show");
+    
+    // Configurar
+    statusIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+    statusMessage.textContent = title;
+    statusDetails.textContent = message;
+    
+    // Aplicar estilos
+    uploadStatus.className = "upload-status error-status show";
+    
+    // Reset input
+    pdfFile.value = "";
+    
+    // Auto-ocultar error después de 5 segundos
+    setTimeout(() => {
+      uploadStatus.classList.remove("show");
+    }, 5000);
+  };
+
+  // ==================== CIERRE ====================
+  closeBtn.addEventListener("click", () => {
+    // Limpiar todo
+    cleanup();
+    
+    // Animación
+    const container = document.querySelector(".container");
+    if (container) {
+      container.style.transform = "scale(0.95)";
+      container.style.opacity = "0.7";
+    }
+
+    // Cerrar
+    setTimeout(() => {
+      try {
+        window.parent.postMessage({ type: "close-uploader" }, "*");
+      } catch (e) {
+        console.warn("No se pudo notificar cierre");
+      }
+
+      // Mostrar mensaje final
+      document.body.innerHTML = `
+        <div style="text-align: center; color: white; padding: 5vh; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
+          <i class="fas fa-check-circle" style="font-size: clamp(40px, 8vw, 60px); margin-bottom: 2vh; color: #48bb78;"></i>
+          <h2 style="font-size: clamp(18px, 3.5vw, 24px); margin-bottom: 1.5vh; color: white;">¡Proceso completado!</h2>
+          <p style="font-size: clamp(14px, 2vw, 18px); color: rgba(255,255,255,0.9);">Puedes cerrar esta ventana.</p>
+        </div>
+      `;
+    }, 500);
+  });
+
+  // ==================== PREVENIR COMPORTAMIENTOS EXTRAÑOS ====================
+  // Prevenir zoom en doble tap en iOS
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 1) e.preventDefault();
+  }, { passive: false });
+
+  // Prevenir menú contextual en móvil
+  document.addEventListener('contextmenu', (e) => {
+    if (isMobile) e.preventDefault();
+  });
+
+  // ==================== INICIALIZACIÓN ====================
+  console.log(`✅ Sistema de subida de PDF inicializado (${isMobile ? 'Móvil' : 'PC'})`);
+  
+  // Mostrar mensaje de bienvenida adaptado
+  setTimeout(() => {
+    const welcomeMsg = isMobile 
+      ? "📱 Modo móvil: Toca para seleccionar un PDF (máx 5MB)"
+      : "💻 Modo escritorio: Arrastra o selecciona un PDF (máx 10MB)";
+    console.log(welcomeMsg);
+  }, 100);
+
+
+
+
+
+
+  </script>
+</body>
+</html>
+
+
+
+
+
