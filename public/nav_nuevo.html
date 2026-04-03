@@ -1,0 +1,42 @@
+<header class="main-header">
+  <div class="container">
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <div class="logo-icon-wrapper">
+          <!-- PEGA AQUÍ TU SVG DE 24x24 (EL DEL CORAZÓN) -->
+          <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="logo-bg">
+          <!-- ESPACIO PARA TU SVG LARGO -->
+        </div>
+        <span>Medilink<span style="opacity:0.6">.jobs</span></span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<aside class="sidebar-nav">
+  <div class="sidebar-wrapper">
+    <div class="nav-search" id="desktopSearch">
+      <i data-lucide="search" class="search-icon"></i>
+      <input type="text" id="userSearchInput" placeholder="Buscar usuarios..." autocomplete="off">
+      <div id="userSearchResults" class="desktop-search-results"></div>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="active"><i data-lucide="home"></i> <span class="nav-text">Inicio</span></a>
+      <a href="#" id="notificationBtnDesktop" class="notif-icon-wrapper">
+        <div class="icon-container"><i data-lucide="bell"></i><span id="notifBadgeDesktop" class="notif-count">0</span></div>
+        <span class="nav-text">Notificaciones</span>
+      </a>
+      <a href="#" id="desktopMessagesBtn" class="message-button">
+        <div class="message-badge-container"><i data-lucide="message-square-more"></i><span class="message-badge" id="messageBadgeDesktop">0</span></div>
+        <span class="nav-text">Mensajes</span>
+      </a>
+      <div id="auth-area" class="sidebar-auth">
+        <button id="loginBtn" class="login-btn"><i data-lucide="log-in"></i> <span class="nav-text">Iniciar sesión</span></button>
+      </div>
+    </div>
+  </div>
+</aside>

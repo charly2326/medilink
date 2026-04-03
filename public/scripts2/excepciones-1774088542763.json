@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-03-21T10:22:22.763Z",
+  "clasesDinamicas": [],
+  "excepcionesConfiguradas": [
+    "message-badge-container--badge",
+    "notif-icon-wrapper--icon",
+    "is-active",
+    "is-open",
+    "is-hidden",
+    "js-",
+    "data-",
+    "ng-",
+    "vue-",
+    "react-"
+  ],
+  "placeholdersAgregados": [],
+  "recomendaciones": "\n        Para evitar futuras advertencias, puedes agregar estas clases\n        a config.manejoDinamico.excepciones en el archivo de configuración.\n      "
+}

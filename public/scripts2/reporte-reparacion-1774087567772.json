@@ -1,0 +1,73 @@
+{
+  "fecha": "2026-03-21T10:06:07.748Z",
+  "tiempos": {
+    "inicio": 1774087567177,
+    "fin": 1774087567748,
+    "total": 0.571
+  },
+  "estadisticas": {
+    "reglasTotales": 890,
+    "atRulesEncontrados": 83,
+    "selectoresAnalizados": 338,
+    "erroresReparados": 66,
+    "llavesBalanceadas": 0,
+    "lineasEliminadas": 66,
+    "parentesisReparados": 0
+  },
+  "analisis": {
+    "top5Criticos": [
+      {
+        "selector": ".desktop-search-results",
+        "puntaje": 38,
+        "razones": [
+          "box-shadow (4 sombras)",
+          "transition: all (ineficiente)"
+        ]
+      },
+      {
+        "selector": ".login-bubble",
+        "puntaje": 35,
+        "razones": [
+          "box-shadow (4 sombras)",
+          "animación compleja",
+          "transition: all (ineficiente)"
+        ]
+      },
+      {
+        "selector": ".logo",
+        "puntaje": 32,
+        "razones": [
+          "box-shadow (8 sombras)",
+          "transition: all (ineficiente)"
+        ]
+      },
+      {
+        "selector": ".success-close-btn",
+        "puntaje": 32,
+        "razones": [
+          "transition: all (ineficiente)",
+          "box-shadow (4 sombras)",
+          "animación compleja"
+        ]
+      },
+      {
+        "selector": "#userSearchInputMobile",
+        "puntaje": 32,
+        "razones": [
+          "transition: all (ineficiente)",
+          "box-shadow (4 sombras)",
+          "animación compleja"
+        ]
+      }
+    ]
+  },
+  "duplicados": {
+    "eliminados": 21
+  },
+  "optimizaciones": {
+    "boxShadowSimplificados": 5,
+    "transitionOptimizadas": 5,
+    "filterMarcados": 0,
+    "total": 10
+  }
+}
